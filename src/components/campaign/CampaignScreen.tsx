@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import logo from "@/assets/logo.webp.asset.json";
+import logo from "@/assets/campaign-beit-shemesh.png.asset.json";
 import yagdil from "@/assets/yagdil.webp.asset.json";
 import maagalim from "@/assets/maagalim.webp.asset.json";
-import bg from "@/assets/bg.webp.asset.json";
+import bg from "@/assets/campaign-turquoise.png.asset.json";
 import studyHall from "@/assets/study-hall.jpg";
 import { useCampaign } from "@/lib/campaign/use-campaign";
 import {
@@ -17,12 +17,12 @@ import {
 
 const GROUP_BG: Record<GroupId, string> = {
   connected: "bg-cmp-lemon",
-  linked: "bg-cmp-cream",
+  linked: "bg-cmp-linked",
   eternal: "bg-cmp-gold",
 };
 const GROUP_TEXT: Record<GroupId, string> = {
   connected: "text-cmp-lemon",
-  linked: "text-cmp-cream",
+  linked: "text-cmp-linked",
   eternal: "text-cmp-gold",
 };
 const groupName = (g: GroupId) => GROUPS.find((x) => x.id === g)!.name;
@@ -222,20 +222,21 @@ export function CampaignScreen({ source }: { source: CampaignSource }) {
       <div
         dir="rtl"
         className="absolute left-0 top-0 origin-top-left overflow-hidden bg-cmp-deep bg-cover bg-center"
-        style={{ width: w, height: h, transform: `scale(${scale})`, backgroundImage: `url(${bg.url})` }}
+        style={{ width: w, height: h, transform: `scale(${scale})` }}
       >
-        <div className="absolute inset-0 bg-cmp-deep/70" />
+        <img src={bg.url} alt="" width={1086} height={768} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-cmp-deep/20" />
         <div className="relative flex h-full flex-col px-[48px] pb-[20px] pt-[28px]">
           {/* Header */}
           <div className="flex h-[280px] shrink-0 items-start gap-5">
             <div className="flex w-[350px] shrink-0 flex-col items-center">
-              <img src={logo.url} alt="שבת חיינו" className="h-[240px] w-auto object-contain" />
+              <img src={logo.url} alt="שבת חיינו" width={768} height={768} className="h-[240px] w-auto object-contain" />
               <div className="mt-1 text-[18px] text-cmp-cream">100% אנ״ש אשדוד למען חיינו</div>
             </div>
             <div className="flex flex-1 flex-col">
               <div className="flex flex-1 gap-5">
                 <GroupCard group={GROUPS[0]!} accent="bg-cmp-lemon" />
-                <GroupCard group={GROUPS[1]!} accent="bg-cmp-cream" />
+                <GroupCard group={GROUPS[1]!} accent="bg-cmp-linked" />
                 <GroupCard group={GROUPS[2]!} accent="bg-cmp-gold" />
               </div>
             </div>

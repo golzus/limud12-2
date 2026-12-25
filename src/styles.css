@@ -145,15 +145,16 @@
 
 /* ===== Chayenu campaign screen ===== */
 :root {
-  --cmp-deep: oklch(0.32 0.055 185);      /* #083B37 */
-  --cmp-deep-2: oklch(0.27 0.048 185);
-  --cmp-panel: oklch(0.36 0.055 185 / 0.55);
-  --cmp-line: oklch(0.85 0.1 100 / 0.18);
-  --cmp-lemon: oklch(0.9 0.18 108);       /* #E8E73C */
-  --cmp-cream: oklch(0.91 0.08 100);      /* #ECE2A4 */
-  --cmp-gold: oklch(0.74 0.15 80);        /* #DBA413 */
-  --cmp-ink: oklch(0.25 0.045 185);
-  --cmp-track: oklch(0.3 0.05 185);
+  --cmp-deep: oklch(from #024e4e l c h);
+  --cmp-deep-2: oklch(from #024e4e calc(l * 0.82) c h);
+  --cmp-panel: oklch(from #024e4e calc(l * 1.12) c h / 0.55);
+  --cmp-line: oklch(from #e9ce83 l c h / 0.18);
+  --cmp-lemon: oklch(from #fff0b5 l c h); /* מחוברים */
+  --cmp-linked: oklch(from #ffd574 l c h); /* מקושרים */
+  --cmp-cream: oklch(from #e9ce83 l c h); /* General beige */
+  --cmp-gold: oklch(from #ffb84f l c h); /* חיי עולם */
+  --cmp-ink: oklch(from #024e4e calc(l * 0.78) c h);
+  --cmp-track: oklch(from #024e4e calc(l * 0.92) c h);
 }
 @theme inline {
   --color-cmp-deep: var(--cmp-deep);
@@ -161,6 +162,7 @@
   --color-cmp-panel: var(--cmp-panel);
   --color-cmp-line: var(--cmp-line);
   --color-cmp-lemon: var(--cmp-lemon);
+  --color-cmp-linked: var(--cmp-linked);
   --color-cmp-cream: var(--cmp-cream);
   --color-cmp-gold: var(--cmp-gold);
   --color-cmp-ink: var(--cmp-ink);
